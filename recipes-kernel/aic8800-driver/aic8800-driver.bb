@@ -6,7 +6,9 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=1ebbd3e34237af26da5dc08a4e440464"
 SRC_URI = "git://github.com/radxa-pkg/aic8800.git;branch=main;protocol=https"
 SRCREV = "2bf2dc64bedaf3f0fcbcc206125afa5da8b3835b"
 
-S = "${WORKDIR}/git"
+## Recipes that set S = "${WORKDIR}/git" or S = "${UNPACKDIR}/git" should remove 
+## that assignment, as S set by bitbake.conf in oe-core now works.
+# S = "${WORKDIR}/git"
 
 inherit module
 DEPENDS += "quilt-native"
@@ -25,11 +27,21 @@ do_patch() {
     fi
 }
 
+
+
+EXTRA_OEMAKE += "KCFLAGS='${DEBUG_PREFIX_MAP} -ffile-prefix-map=${S}=/usr/src/debug/${PN}/${PV} -ffile-prefix-map=${STAGING_KERNEL_DIR}=/usr/src/kernel'"
+
 do_compile() {
     oe_runmake -C ${STAGING_KERNEL_DIR} M=${DRIVER_SRC_DIR} \
         KERNEL_VERSION=${KERNEL_VERSION} \
+        CONFIG_AIC_FW_PATH="/lib/firmware/aic8800_fw/SDIO/aic8800" \
+        ${EXTRA_OEMAKE} \
         modules
 }
+
+
+
+
 
 do_install() {
     install -d ${D}${nonarch_base_libdir}/modules/${KERNEL_VERSION}/kernel/drivers/net/wireless
