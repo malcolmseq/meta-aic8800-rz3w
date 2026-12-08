@@ -49,11 +49,11 @@ do_install() {
     install -m 0644 ${DRIVER_SRC_DIR}/aic8800_fdrv/*.ko ${D}${nonarch_base_libdir}/modules/${KERNEL_VERSION}/kernel/drivers/net/wireless
     install -m 0644 ${DRIVER_SRC_DIR}/aic8800_btlpm/*.ko ${D}${nonarch_base_libdir}/modules/${KERNEL_VERSION}/kernel/drivers/net/wireless
 
-    install -d ${D}${nonarch_base_libdir}/firmware/aic8800_fw/SDIO/aic8800D80
     install -d ${D}${nonarch_base_libdir}/firmware/aic8800_fw/SDIO/aic8800
-    install -m 0644 ${S}/src/SDIO/driver_fw/fw/aic8800D80/* ${D}${nonarch_base_libdir}/firmware/aic8800_fw/SDIO/aic8800D80/
+    install -m 0644 ${S}/src/SDIO/driver_fw/fw/aic8800D80/* ${D}${nonarch_base_libdir}/firmware/aic8800_fw/SDIO/aic8800/
     install -m 0644 ${S}/src/SDIO/driver_fw/fw/aic8800/* ${D}${nonarch_base_libdir}/firmware/aic8800_fw/SDIO/aic8800/
 }
+
 
 PACKAGES =+ "${PN}-firmware"
 

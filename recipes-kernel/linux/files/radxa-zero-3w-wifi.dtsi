@@ -13,6 +13,4 @@
     mmc-pwrseq = <&sdio_pwrseq>;
 };
 
-&sdio_pwrseq {
-    reset-gpios = <&gpio3 16 1>; /* GPIO_ACTIVE_LOW */
-};
+
